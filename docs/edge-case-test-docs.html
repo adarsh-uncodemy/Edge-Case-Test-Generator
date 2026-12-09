@@ -1,0 +1,1816 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>
+      Edge-Case Test Data Generator: break your forms before users do
+    </title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    />
+    <style>
+      :root {
+        --bg: #fbf7f4;
+        --card: #fff;
+        --ink: #17110f;
+        --mut: #5f5651;
+        --line: #ede2db;
+        --pri: #ff5722;
+        --pri2: #fff0ea;
+        --ok: #1b8a3a;
+        --okbg: #e6f6ea;
+        --bad: #d32f2f;
+        --badbg: #fdeaea;
+        --warn: #b86e00;
+        --warnbg: #fff3dc;
+        --code: #1b1412;
+        --codeink: #ffe3d6;
+        --sh: 0 10px 30px -12px #5a2a1433;
+        box-sizing: border-box;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #120d0b;
+          --card: #1d1613;
+          --ink: #f7ede8;
+          --mut: #bfaea5;
+          --line: #33261f;
+          --pri2: #2d1a13;
+          --okbg: #12291a;
+          --badbg: #2d1617;
+          --warnbg: #2b2110;
+          --ok: #4cd68a;
+          --bad: #ff8080;
+          --warn: #f0b955;
+          --code: #0c0807;
+          --sh: 0 10px 30px -12px #000;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 80px;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.65 Inter,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        overflow-x: hidden;
+      }
+      a {
+        color: var(--pri);
+      }
+      /* sidebar */
+      .side {
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: 280px;
+        background: var(--card);
+        color: var(--ink);
+        border-right: 1px solid var(--line);
+        box-shadow: var(--sh);
+        padding: calc(22px + env(safe-area-inset-top, 0px)) 16px
+          calc(18px + env(safe-area-inset-bottom, 0px));
+        overflow-y: auto;
+        z-index: 70;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.25s;
+      }
+      .brand {
+        display: flex;
+        gap: 11px;
+        align-items: center;
+        text-decoration: none;
+        color: var(--ink);
+        margin-bottom: 8px;
+      }
+      .logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #ff5722, #ff8a50);
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        flex: none;
+      }
+      .brand b {
+        display: block;
+        line-height: 1.15;
+      }
+      .brand small {
+        color: var(--mut);
+        font-size: 12px;
+      }
+      .gl {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--pri);
+        margin: 22px 10px 8px;
+      }
+      .side nav a {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        padding: 9px 10px;
+        border-radius: 12px;
+        text-decoration: none;
+        color: var(--ink);
+        position: relative;
+        margin-bottom: 2px;
+      }
+      .side nav a:hover {
+        background: var(--pri2);
+      }
+      .side nav a.on {
+        background: var(--pri);
+        color: #fff;
+        box-shadow: 0 8px 18px -10px var(--pri);
+      }
+      .side nav a.on::before {
+        content: "";
+        position: absolute;
+        left: -16px;
+        top: 8px;
+        bottom: 8px;
+        width: 4px;
+        border-radius: 0 4px 4px 0;
+        background: var(--pri);
+      }
+      .side nav i {
+        font-style: normal;
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: var(--pri2);
+        color: var(--pri);
+        display: grid;
+        place-items: center;
+        font-size: 12px;
+        font-weight: 700;
+        flex: none;
+      }
+      .side nav a.on i {
+        background: #fff;
+        color: var(--pri);
+      }
+      .side nav span {
+        display: block;
+        font-weight: 600;
+        font-size: 14px;
+        line-height: 1.25;
+      }
+      .side nav em {
+        display: block;
+        font-style: normal;
+        color: var(--mut);
+        font-size: 12px;
+      }
+      .side nav a.on em {
+        color: #ffe9e1;
+      }
+      .sb {
+        margin-top: auto;
+        padding-top: 18px;
+        display: grid;
+        gap: 8px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 11px 20px;
+        border-radius: 12px;
+        font:
+          700 14px Inter,
+          sans-serif;
+        text-decoration: none;
+        border: 2px solid var(--pri);
+        color: var(--pri);
+        background: none;
+        cursor: pointer;
+        transition: 0.15s;
+      }
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+      .btn.fill {
+        background: var(--pri);
+        color: #fff;
+        box-shadow: 0 8px 18px -8px var(--pri);
+      }
+      .btn.green {
+        background: var(--ok);
+        border-color: var(--ok);
+        color: #fff;
+      }
+      .btn.white {
+        background: #fff;
+        border-color: #fff;
+        color: #d63a0a;
+      }
+      .btn.ghost {
+        border-color: #ffffff88;
+        color: #fff;
+      }
+      .side .btn.ghost {
+        border-color: var(--pri);
+        color: var(--pri);
+      }
+      .top {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 60;
+        background: var(--card);
+        color: var(--ink);
+        border-bottom: 3px solid var(--pri);
+        padding: calc(8px + env(safe-area-inset-top, 0px)) 14px 8px;
+        align-items: center;
+        gap: 12px;
+      }
+      .bg {
+        background: var(--pri);
+        color: #fff;
+        border: 0;
+        border-radius: 10px;
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+        cursor: pointer;
+      }
+      .ov {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: #000a;
+        z-index: 65;
+      }
+      @media (max-width: 980px) {
+        .side {
+          transform: translateX(-100%);
+          width: min(310px, 88vw);
+        }
+        .side.open {
+          transform: none;
+        }
+        .ov.open {
+          display: block;
+        }
+        .top {
+          display: flex;
+        }
+        main {
+          margin-left: 0 !important;
+          padding-top: 68px !important;
+        }
+        footer {
+          margin-left: 0 !important;
+        }
+      }
+      main {
+        margin-left: 280px;
+        padding: 28px clamp(14px, 3.5vw, 44px) 60px;
+        max-width: 1260px;
+      }
+      /* hero */
+      .hero {
+        border-radius: 28px;
+        background: linear-gradient(
+          125deg,
+          #ff4a14 0%,
+          #ff6a2d 55%,
+          #ff9a57 100%
+        );
+        color: #fff;
+        padding: clamp(24px, 5vw, 56px);
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 30px;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        right: -90px;
+        top: -90px;
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        background: #ffffff1c;
+      }
+      .hero > * {
+        position: relative;
+        z-index: 1;
+      }
+      .pill {
+        display: inline-block;
+        background: #ffffff2e;
+        padding: 5px 14px;
+        border-radius: 99px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      h1 {
+        font-size: clamp(30px, 5vw, 52px);
+        line-height: 1.08;
+        margin: 16px 0 14px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .hero p {
+        color: #fff3ec;
+        font-size: 17px;
+      }
+      .cta {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 6px;
+      }
+      .stats {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 24px;
+      }
+      .stats div {
+        background: #0000002a;
+        border-radius: 14px;
+        padding: 8px 16px;
+      }
+      .stats b {
+        font-size: 22px;
+        display: block;
+        line-height: 1.2;
+      }
+      .stats span {
+        font-size: 12px;
+        color: #ffe3d6;
+      }
+      .demo-card {
+        background: #1b1412;
+        color: #ffe3d6;
+        border-radius: 18px;
+        padding: 16px;
+        box-shadow: 0 24px 50px -20px #000a;
+        font:
+          13px/1.6 ui-monospace,
+          Consolas,
+          monospace;
+      }
+      .dots {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+      .dots u {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #ff5f56;
+      }
+      .dots u + u {
+        background: #ffbd2e;
+      }
+      .dots u + u + u {
+        background: #27c93f;
+      }
+      .demo-card .ln {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 5px 0;
+        border-bottom: 1px dashed #ffffff1f;
+      }
+      .demo-card .hl {
+        background: #ff572233;
+        margin: 0 -8px;
+        padding: 5px 8px;
+        border-radius: 6px;
+      }
+      @media (max-width: 1100px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+      }
+      /* sections */
+      section {
+        padding: 64px 0 0;
+      }
+      .sh {
+        display: flex;
+        gap: 16px;
+        align-items: flex-end;
+        margin-bottom: 20px;
+      }
+      .num {
+        font-size: clamp(44px, 7vw, 76px);
+        line-height: 0.8;
+        font-weight: 800;
+        color: transparent;
+        -webkit-text-stroke: 2px var(--pri);
+        opacity: 0.9;
+      }
+      .eyebrow {
+        color: var(--pri);
+        font-weight: 700;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+      }
+      h2 {
+        font-size: clamp(24px, 3.6vw, 36px);
+        margin: 2px 0 0;
+        line-height: 1.15;
+        letter-spacing: -0.015em;
+        font-weight: 800;
+      }
+      h3 {
+        margin: 0 0 6px;
+        font-size: 18px;
+      }
+      p {
+        margin: 0 0 12px;
+        color: var(--mut);
+      }
+      .grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 22px;
+        box-shadow: var(--sh);
+      }
+      .bento {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: 1.4fr 1fr;
+        grid-auto-rows: auto;
+      }
+      .bento .big {
+        grid-row: span 2;
+      }
+      @media (max-width: 820px) {
+        .bento {
+          grid-template-columns: 1fr;
+        }
+        .bento .big {
+          grid-row: auto;
+        }
+      }
+      .ico {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        background: var(--pri2);
+        display: grid;
+        place-items: center;
+        font-size: 22px;
+        margin-bottom: 12px;
+      }
+      pre,
+      code {
+        font-family: ui-monospace, Consolas, monospace;
+      }
+      pre {
+        background: var(--code);
+        color: var(--codeink);
+        padding: 16px;
+        border-radius: 14px;
+        overflow-x: auto;
+        font-size: 13px;
+        line-height: 1.6;
+        margin: 8px 0 12px;
+        position: relative;
+      }
+      code {
+        background: var(--pri2);
+        color: var(--ink);
+        padding: 1px 7px;
+        border-radius: 6px;
+        font-size: 0.88em;
+        word-break: break-word;
+      }
+      pre code {
+        background: none;
+        color: inherit;
+        padding: 0;
+        word-break: normal;
+      }
+      .wrap {
+        overflow-x: auto;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--card);
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 14px;
+      }
+      th,
+      td {
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: var(--pri2);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        white-space: nowrap;
+        position: sticky;
+        top: 0;
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+      .tag {
+        padding: 3px 11px;
+        border-radius: 99px;
+        font-size: 12px;
+        font-weight: 700;
+        display: inline-block;
+      }
+      .valid {
+        background: var(--okbg);
+        color: var(--ok);
+      }
+      .invalid {
+        background: var(--badbg);
+        color: var(--bad);
+      }
+      .sanitise {
+        background: var(--warnbg);
+        color: var(--warn);
+      }
+      /* pipeline */
+      .pipe {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 10px;
+        position: relative;
+      }
+      .pipe::before {
+        content: "";
+        position: absolute;
+        left: 8%;
+        right: 8%;
+        top: 30px;
+        height: 3px;
+        background: repeating-linear-gradient(
+          90deg,
+          var(--pri) 0 8px,
+          transparent 8px 14px
+        );
+      }
+      .pipe button {
+        position: relative;
+        background: none;
+        border: 0;
+        cursor: pointer;
+        color: var(--ink);
+        font:
+          600 13px Inter,
+          sans-serif;
+        text-align: center;
+        padding: 0 4px;
+      }
+      .pipe i {
+        display: grid;
+        place-items: center;
+        width: 60px;
+        height: 60px;
+        margin: 0 auto 8px;
+        border-radius: 50%;
+        background: var(--card);
+        border: 3px solid var(--pri);
+        font-style: normal;
+        font-size: 22px;
+        transition: 0.15s;
+      }
+      .pipe button.on i {
+        background: var(--pri);
+        transform: scale(1.08);
+      }
+      @media (max-width: 900px) {
+        .pipe {
+          grid-template-columns: repeat(3, 1fr);
+          row-gap: 18px;
+        }
+        .pipe::before {
+          display: none;
+        }
+      }
+      @media (max-width: 480px) {
+        .pipe {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      .sd {
+        margin-top: 18px;
+        border-left: 5px solid var(--pri);
+      }
+      .cells {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 12px 0;
+      }
+      .cells span {
+        padding: 8px 14px;
+        border-radius: 10px;
+        background: var(--okbg);
+        color: var(--ok);
+        font:
+          600 13px ui-monospace,
+          Consolas,
+          monospace;
+      }
+      .cells span.x {
+        background: var(--pri);
+        color: #fff;
+      }
+      /* console */
+      .cons {
+        display: grid;
+        grid-template-columns: 250px 1fr;
+        gap: 16px;
+        align-items: start;
+      }
+      @media (max-width: 900px) {
+        .cons {
+          grid-template-columns: 1fr;
+        }
+      }
+      .ctl {
+        display: grid;
+        gap: 10px;
+      }
+      select {
+        width: 100%;
+        padding: 11px 12px;
+        border-radius: 12px;
+        border: 2px solid var(--line);
+        background: var(--card);
+        color: var(--ink);
+        font:
+          600 14px Inter,
+          sans-serif;
+      }
+      .chips {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .chips span {
+        background: var(--pri2);
+        border-radius: 8px;
+        padding: 3px 10px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .res {
+        padding: 16px;
+        border-radius: 16px;
+        border: 2px dashed var(--line);
+        background: var(--card);
+        margin-top: 14px;
+        min-height: 72px;
+      }
+      .row-try {
+        padding: 3px 12px;
+        font-size: 12px;
+        border-width: 1.5px;
+        border-radius: 8px;
+      }
+      /* tiles */
+      .tile {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+      }
+      .tile .ico {
+        margin: 0;
+        flex: none;
+      }
+      .tile code {
+        display: inline-block;
+        margin-bottom: 4px;
+      }
+      .lab {
+        border-top: 6px solid;
+      }
+      .lab.v {
+        border-color: var(--ok);
+      }
+      .lab.i {
+        border-color: var(--bad);
+      }
+      .lab.s {
+        border-color: var(--warn);
+      }
+      .ep {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--line);
+      }
+      .ep:last-child {
+        border: 0;
+      }
+      .m {
+        font:
+          700 12px ui-monospace,
+          monospace;
+        padding: 3px 9px;
+        border-radius: 7px;
+        background: var(--okbg);
+        color: var(--ok);
+      }
+      .m.p {
+        background: var(--pri2);
+        color: var(--pri);
+      }
+      .cols {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      }
+      ul.t {
+        margin: 0;
+        padding-left: 18px;
+        color: var(--mut);
+      }
+      ul.t li {
+        margin: 3px 0;
+      }
+      /* setup */
+      .tl {
+        position: relative;
+        padding-left: 52px;
+        margin-bottom: 8px;
+      }
+      .tl::before {
+        content: "";
+        position: absolute;
+        left: 19px;
+        top: 40px;
+        bottom: -8px;
+        width: 3px;
+        background: var(--line);
+      }
+      .tl:last-of-type::before {
+        display: none;
+      }
+      .tl > b {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--pri);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+      }
+      .cp {
+        position: absolute;
+        right: 10px;
+        top: 10px;
+        background: #ffffff1c;
+        color: #fff;
+        border: 0;
+        border-radius: 8px;
+        padding: 3px 10px;
+        font:
+          600 12px Inter,
+          sans-serif;
+        cursor: pointer;
+      }
+      details {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 14px 18px;
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: 700;
+        cursor: pointer;
+      }
+      details[open] {
+        border-color: var(--pri);
+      }
+      .up {
+        position: fixed;
+        right: 16px;
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: var(--pri);
+        color: #fff;
+        border: 0;
+        font-size: 20px;
+        cursor: pointer;
+        box-shadow: 0 8px 20px -6px var(--pri);
+        z-index: 50;
+      }
+      footer {
+        margin-left: 280px;
+        text-align: center;
+        color: var(--mut);
+        padding: 26px 18px calc(26px + env(safe-area-inset-bottom, 0px));
+        border-top: 1px solid var(--line);
+        font-size: 14px;
+      }
+      .ico svg {
+        width: 22px;
+        height: 22px;
+        stroke: var(--pri);
+      }
+      .pipe i svg {
+        width: 26px;
+        height: 26px;
+        stroke: var(--pri);
+      }
+      .pipe button.on i svg {
+        stroke: #fff;
+      }
+      .pill svg {
+        width: 15px;
+        height: 15px;
+        vertical-align: -2px;
+        margin-right: 2px;
+      }
+      .up svg,
+      .bg svg {
+        width: 22px;
+        height: 22px;
+        stroke: #fff;
+      }
+      .btn svg {
+        width: 16px;
+        height: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <button class="bg" id="bg" aria-label="Open menu">
+        <span data-lucide="menu"></span></button
+      ><b>Edge-Case Test Data</b>
+    </div>
+    <div class="ov" id="ov"></div>
+    <aside class="side" id="side">
+      <a class="brand" href="#top"
+        ><div class="logo">ET</div>
+        <div>
+          <b>Edge-Case Test Data</b
+          ><small>Break your forms before users do</small>
+        </div></a
+      >
+      <nav id="nav">
+        <div class="gl">Explore</div>
+        <a href="#why"
+          ><i>1</i>
+          <div>
+            <span>Why it matters</span><em>What the project does</em>
+          </div></a
+        >
+        <a href="#how"
+          ><i>2</i>
+          <div><span>How it works</span><em>6 steps, end to end</em></div></a
+        >
+        <a href="#try"
+          ><i>3</i>
+          <div><span>Live demo</span><em>Generate and test rows</em></div></a
+        >
+        <a href="#types"
+          ><i>4</i>
+          <div><span>Field types</span><em>8 types supported</em></div></a
+        >
+        <div class="gl">Trust &amp; build</div>
+        <a href="#labels"
+          ><i>5</i>
+          <div>
+            <span>Expected labels</span><em>valid, invalid, sanitise</em>
+          </div></a
+        >
+        <a href="#stack"
+          ><i>6</i>
+          <div><span>Tech stack</span><em>Files, API, exports</em></div></a
+        >
+        <a href="#learn"
+          ><i>7</i>
+          <div><span>Testing basics</span><em>Terms you need</em></div></a
+        >
+        <a href="#setup"
+          ><i>8</i>
+          <div>
+            <span>Get started</span><em>Install &amp; run on Windows</em>
+          </div></a
+        >
+      </nav>
+      <div class="sb">
+        <a class="btn fill" href="#try"
+          ><span data-lucide="play"></span> Try the demo</a
+        ><a class="btn ghost" href="https://github.com/Bhawni-jha/edge-case-test">GitHub</a>
+      </div>
+    </aside>
+
+    <main id="top">
+      <div class="hero">
+        <div>
+          <span class="pill"
+            ><span data-lucide="flask-conical"></span> For testers, students and
+            developers</span
+          >
+          <h1>Describe your form. Get every tricky test case.</h1>
+          <p>
+            Tell the app your fields and limits. It creates normal values plus
+            edge cases: empty, null, too long, emoji, bad emails, SQL injection.
+            Every case says what the right answer should be.
+          </p>
+          <div class="cta">
+            <a class="btn white" href="#try">Try the live demo</a
+            ><a class="btn ghost" href="#how">How it works</a>
+          </div>
+          <div class="stats">
+            <div><b>6</b><span>steps</span></div>
+            <div><b>8</b><span>field types</span></div>
+            <div><b>3</b><span>exports</span></div>
+            <div><b>3</b><span>labels</span></div>
+          </div>
+        </div>
+        <div class="demo-card" aria-hidden="true">
+          <div class="dots"><u></u><u></u><u></u></div>
+          <div class="ln"><span>username</span><span>"normaluser"</span></div>
+          <div class="ln">
+            <span>email</span><span>"user123@example.com"</span>
+          </div>
+          <div class="ln hl"><span>age ← edge case</span><span>17</span></div>
+          <div class="ln">
+            <span>expected</span
+            ><span style="color: #ff8080">invalid (min 18)</span>
+          </div>
+        </div>
+      </div>
+
+      <section id="why">
+        <div class="sh">
+          <div class="num">01</div>
+          <div>
+            <div class="eyebrow">Why it matters</div>
+            <h2>Bugs hide at the edges</h2>
+          </div>
+        </div>
+        <div class="bento">
+          <div class="card big">
+            <h3>The problem</h3>
+            <p>
+              Forms work with normal input. They break on 17 instead of 18, an
+              emoji in a name, or a quote in a text box. Writing these cases by
+              hand is slow.
+            </p>
+            <h3 style="margin-top: 14px">You describe this</h3>
+            <div class="wrap">
+              <table>
+                <tr>
+                  <th>Field</th>
+                  <th>Type</th>
+                  <th>Min</th>
+                  <th>Max</th>
+                  <th>Length</th>
+                </tr>
+                <tr>
+                  <td>username</td>
+                  <td>string</td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td>20</td>
+                </tr>
+                <tr>
+                  <td>email</td>
+                  <td>email</td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td>-</td>
+                </tr>
+                <tr>
+                  <td>age</td>
+                  <td>integer</td>
+                  <td>18</td>
+                  <td>99</td>
+                  <td>-</td>
+                </tr>
+                <tr>
+                  <td>phone</td>
+                  <td>phone</td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td>-</td>
+                </tr>
+              </table>
+            </div>
+            <p style="margin-top: 12px">
+              You get empty and null values, values just below or above a limit,
+              very long text, Unicode and emoji, invalid emails and dates,
+              overflow numbers, SQL injection and XSS payloads.
+            </p>
+          </div>
+          <div class="card">
+            <div class="ico"><span data-lucide="timer"></span></div>
+            <h3>Save time</h3>
+            <p style="margin: 0">Dozens of test cases in one click.</p>
+          </div>
+          <div class="card">
+            <div class="ico"><span data-lucide="graduation-cap"></span></div>
+            <h3>Learn testing</h3>
+            <p style="margin: 0">
+              See boundary values and why they catch bugs.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="how">
+        <div class="sh">
+          <div class="num">02</div>
+          <div>
+            <div class="eyebrow">How it works</div>
+            <h2>From fields to test rows in 6 steps</h2>
+          </div>
+        </div>
+        <div class="pipe" id="pipe"></div>
+        <div class="card sd" id="sd"></div>
+        <div class="card" style="margin-top: 16px">
+          <h3>One factor at a time</h3>
+          <p>
+            Each test row changes <b>one</b> field. Everything else stays
+            normal, so a failure points to one cause.
+          </p>
+          <div class="cells">
+            <span>username: normaluser</span
+            ><span>email: user123@example.com</span
+            ><span class="x">age: 17 ✗</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="try">
+        <div class="sh">
+          <div class="num">03</div>
+          <div>
+            <div class="eyebrow">Try it</div>
+            <h2>Live demo console</h2>
+          </div>
+        </div>
+        <p>
+          Runs in your browser with the same idea as the real app. It is not the
+          Python backend.
+        </p>
+        <div class="cons">
+          <div class="card ctl">
+            <b>1. Choose a preset</b
+            ><select id="ps">
+              <option value="signup">User signup</option>
+              <option value="product">Product form</option>
+            </select>
+            <div class="chips" id="chips"></div>
+            <b>2. Filter rows</b>
+            <select id="flt">
+              <option value="all">Show all</option>
+              <option value="valid">valid</option>
+              <option value="invalid">invalid</option>
+              <option value="sanitise">sanitise</option>
+            </select>
+            <button class="btn fill" id="gen">Generate edge cases</button
+            ><span id="cnt" style="color: var(--mut); font-size: 13px"></span>
+          </div>
+          <div>
+            <div class="wrap" style="max-height: 430px; overflow: auto">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Field</th>
+                    <th>Case</th>
+                    <th>Value</th>
+                    <th>Expected</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="tb"></tbody>
+              </table>
+            </div>
+            <div class="res" id="res">
+              Click <b>Try</b> on any row to check it against the sample form.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="types">
+        <div class="sh">
+          <div class="num">04</div>
+          <div>
+            <div class="eyebrow">Field types</div>
+            <h2>8 types, each with tricky cases</h2>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="card tile">
+            <div class="ico"><span data-lucide="type"></span></div>
+            <div>
+              <code>string</code>
+              <p style="margin: 0">
+                Empty, whitespace, length limits, Unicode, emoji, SQL and HTML
+                payloads.
+              </p>
+            </div>
+          </div>
+          <div class="card tile">
+            <div class="ico"><span data-lucide="hash"></span></div>
+            <div>
+              <code>integer</code>
+              <p style="margin: 0">
+                Min, max, zero, negatives, decimal text, overflow.
+              </p>
+            </div>
+          </div>
+          <div class="card tile">
+            <div class="ico"><span data-lucide="divide"></span></div>
+            <div>
+              <code>float</code>
+              <p style="margin: 0">
+                Boundaries, precision, negative zero, text, huge values.
+              </p>
+            </div>
+          </div>
+          <div class="card tile">
+            <div class="ico"><span data-lucide="mail"></span></div>
+            <div>
+              <code>email</code>
+              <p style="margin: 0">
+                Missing @, double @, spaces, trailing dot, plus tags.
+              </p>
+            </div>
+          </div>
+          <div class="card tile">
+            <div class="ico"><span data-lucide="phone"></span></div>
+            <div>
+              <code>phone</code>
+              <p style="margin: 0">
+                No country code, spaces, letters, symbols, length limits.
+              </p>
+            </div>
+          </div>
+          <div class="card tile">
+            <div class="ico"><span data-lucide="calendar"></span></div>
+            <div>
+              <code>date</code>
+              <p style="margin: 0">
+                Invalid leap days, month 13, day 32, zero dates, wrong formats.
+              </p>
+            </div>
+          </div>
+          <div class="card tile">
+            <div class="ico"><span data-lucide="circle-check"></span></div>
+            <div>
+              <code>boolean</code>
+              <p style="margin: 0">
+                true, yes, 1, maybe and normal true/false.
+              </p>
+            </div>
+          </div>
+          <div class="card tile">
+            <div class="ico"><span data-lucide="link"></span></div>
+            <div>
+              <code>url</code>
+              <p style="margin: 0">
+                Missing protocol, dangerous protocols, spaces, very long URLs.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="labels">
+        <div class="sh">
+          <div class="num">05</div>
+          <div>
+            <div class="eyebrow">Safety and quality</div>
+            <h2>Every row says what should happen</h2>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="card lab v">
+            <span class="tag valid">valid</span>
+            <p style="margin-top: 10px">The system should accept this value.</p>
+          </div>
+          <div class="card lab i">
+            <span class="tag invalid">invalid</span>
+            <p style="margin-top: 10px">
+              The system should reject it with a clear error.
+            </p>
+          </div>
+          <div class="card lab s">
+            <span class="tag sanitise">sanitise</span>
+            <p style="margin-top: 10px">
+              Accept or reject, but never run script or SQL.
+            </p>
+          </div>
+        </div>
+        <div class="cols" style="margin-top: 16px">
+          <div class="card">
+            <h3>Empty and null</h3>
+            <p style="margin: 0">
+              Every field gets both. Required fields expect
+              <code>invalid</code>. Optional fields expect <code>valid</code>.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Built-in limits</h3>
+            <p style="margin: 0">
+              Unique non-empty names, min not above max, up to 20 fields and 50
+              valid rows. Review SQL export before using it on a real database.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="stack">
+        <div class="sh">
+          <div class="num">06</div>
+          <div>
+            <div class="eyebrow">Under the hood</div>
+            <h2>Simple tools, clear files</h2>
+          </div>
+        </div>
+        <div class="chips" style="margin-bottom: 16px">
+          <span>FastAPI</span><span>Python</span><span>Pydantic</span
+          ><span>HTML · CSS · JS</span><span>Groq API (optional)</span>
+        </div>
+        <div class="cols">
+          <div>
+            <h3>Folder map</h3>
+            <pre><code>Test-Data-Generator/
+├── frontend/index.html
+└── backend/
+    ├── requirements.txt
+    ├── .env.example
+    ├── app/
+    │   ├── main.py       routes, validation
+    │   ├── generator.py  cases, exports
+    │   └── llm.py        optional Groq
+    └── tests/test_generator.py</code></pre>
+          </div>
+          <div>
+            <h3>API endpoints</h3>
+            <div class="card" style="padding: 0; overflow: hidden">
+              <div class="ep">
+                <span class="m">GET</span><code>/api/health</code>
+              </div>
+              <div class="ep">
+                <span class="m">GET</span><code>/api/types</code>
+              </div>
+              <div class="ep">
+                <span class="m p">POST</span><code>/api/generate</code>
+              </div>
+            </div>
+            <p style="margin-top: 10px">
+              Body: <code>fields</code>, <code>valid_rows</code>,
+              <code>seed</code>, <code>table</code>, <code>use_ai</code>. Try it
+              at <code>/docs</code>.
+            </p>
+          </div>
+        </div>
+        <h3 style="margin-top: 8px">Download formats</h3>
+        <div class="grid">
+          <div class="card">
+            <div class="ico"><span data-lucide="braces"></span></div>
+            <h3>JSON</h3>
+            <p style="margin: 0">Rows, labels and metadata for API tests.</p>
+          </div>
+          <div class="card">
+            <div class="ico"><span data-lucide="table"></span></div>
+            <h3>CSV</h3>
+            <p style="margin: 0">One row per case for spreadsheets.</p>
+          </div>
+          <div class="card">
+            <div class="ico"><span data-lucide="database"></span></div>
+            <h3>SQL</h3>
+            <p style="margin: 0">INSERT statements with a comment per case.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="learn">
+        <div class="sh">
+          <div class="num">07</div>
+          <div>
+            <div class="eyebrow">Beginner basics</div>
+            <h2>Words every tester should know</h2>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <h3>Edge case</h3>
+            <p style="margin: 0">
+              An unusual input at a limit, like age 17 when 18 is the minimum.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Boundary value</h3>
+            <p style="margin: 0">
+              A value at, just below or just above a limit.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Baseline</h3>
+            <p style="margin: 0">A normal row where everything is valid.</p>
+          </div>
+          <div class="card">
+            <h3>Seed</h3>
+            <p style="margin: 0">
+              A number that makes random data repeat exactly.
+            </p>
+          </div>
+          <div class="card">
+            <h3>SQL injection</h3>
+            <p style="margin: 0">
+              Text like <code>' OR 1=1 --</code> that tries to trick a database.
+            </p>
+          </div>
+          <div class="card">
+            <h3>XSS</h3>
+            <p style="margin: 0">Script text that tries to run in a browser.</p>
+          </div>
+        </div>
+        <div class="cols" style="margin-top: 16px">
+          <div class="card">
+            <h3>Not yet supported</h3>
+            <ul class="t">
+              <li>Cross-field rules</li>
+              <li>Database storage</li>
+              <li>Real signup or login</li>
+              <li>Full international email and phone standards</li>
+              <li>Browser test framework</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Ideas to extend</h3>
+            <ul class="t">
+              <li>Credit-card or Aadhaar-style types</li>
+              <li>Start/end date rules</li>
+              <li>JSON Schema or CREATE TABLE import</li>
+              <li>Playwright or Selenium export</li>
+              <li>Saved templates and CSV import</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="setup">
+        <div class="sh">
+          <div class="num">08</div>
+          <div>
+            <div class="eyebrow">Run it yourself</div>
+            <h2>Set it up on Windows</h2>
+          </div>
+        </div>
+        <p>You need Python installed. Open PowerShell.</p>
+        <div class="tl">
+          <b>1</b>
+          <h3>Install once</h3>
+          <pre><button class="cp">Copy</button><code>cd Test-Data-Generator\backend
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt</code></pre>
+        </div>
+        <div class="tl">
+          <b>2</b>
+          <h3>Start the app</h3>
+          <pre><button class="cp">Copy</button><code>python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload</code></pre>
+          <p>
+            Open <code>http://127.0.0.1:8000</code>. API docs are at
+            <code>/docs</code>, health check at <code>/api/health</code>. Use
+            the server URL, not a double-clicked <code>index.html</code>.
+          </p>
+        </div>
+        <div class="tl">
+          <b>3</b>
+          <h3>Run the tests</h3>
+          <pre><button class="cp">Copy</button><code>python tests\test_generator.py
+# ok: 55 rows generated, all checks passed</code></pre>
+        </div>
+        <div class="tl">
+          <b>4</b>
+          <h3>Optional: AI cases</h3>
+          <p>
+            Copy <code>.env.example</code> to <code>.env</code> and add your
+            key. Never commit it.
+          </p>
+          <pre><button class="cp">Copy</button><code>GROQ_API_KEY=your_key_here
+GROQ_MODEL=openai/gpt-oss-120b</code></pre>
+        </div>
+        <h3 style="margin-top: 22px">If something goes wrong</h3>
+        <details>
+          <summary>Port 8000 is already in use</summary>
+          <p style="margin-top: 8px">
+            Run <code>Get-NetTCPConnection -LocalPort 8000 -State Listen</code>,
+            then <code>Stop-Process -Id &lt;process-id&gt;</code>. Use the ID,
+            not the process name.
+          </p>
+        </details>
+        <details>
+          <summary>A module such as requests is missing</summary>
+          <p style="margin-top: 8px">
+            Run <code>python -m pip install -r requirements.txt</code> again in
+            the backend folder.
+          </p>
+        </details>
+        <details>
+          <summary>“Unexpected token &lt;” or HTML received as JSON</summary>
+          <p style="margin-top: 8px">
+            Check that the backend runs on port 8000, you opened the server URL,
+            <code>/api/generate</code> uses POST, and the JSON is valid.
+          </p>
+        </details>
+        <details>
+          <summary>PowerShell blocks activation</summary>
+          <p style="margin-top: 8px">
+            Run
+            <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code>,
+            then activate again.
+          </p>
+        </details>
+        <details>
+          <summary>AI cases do not show</summary>
+          <p style="margin-top: 8px">
+            Check the key in <code>backend/.env</code>, that the field has a
+            description, the model is valid, and the AI checkbox is on. If AI
+            fails, the normal generator still works.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      Edge-Case Test Data Generator · built for learning software testing<br />Demo
+      rows on this page are generated in your browser.
+    </footer>
+    <button class="up" id="up" aria-label="Back to top">
+      <span data-lucide="chevron-up"></span>
+    </button>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+    <script>
+      var $ = function (i) {
+        return document.getElementById(i);
+      };
+      function menu(o) {
+        $("side").classList.toggle("open", o);
+        $("ov").classList.toggle("open", o);
+      }
+      $("bg").onclick = function () {
+        menu(!$("side").classList.contains("open"));
+      };
+      $("ov").onclick = function () {
+        menu(false);
+      };
+      $("nav").onclick = function (e) {
+        if (e.target.closest("a")) menu(false);
+      };
+      $("up").onclick = function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+      var links = [].slice.call($("nav").querySelectorAll("a"));
+      function spy() {
+        var y = window.scrollY + 140,
+          cur = null;
+        links.forEach(function (a) {
+          var s = document.querySelector(a.getAttribute("href"));
+          if (s && s.offsetTop <= y) cur = a;
+        });
+        links.forEach(function (a) {
+          a.classList.toggle("on", a === cur);
+        });
+      }
+      window.addEventListener("scroll", spy);
+      spy();
+      document.querySelectorAll(".cp").forEach(function (b) {
+        b.onclick = function () {
+          var t = b.nextElementSibling.textContent;
+          try {
+            navigator.clipboard.writeText(t);
+            b.textContent = "Copied";
+          } catch (e) {
+            b.textContent = "Select + copy";
+          }
+          setTimeout(function () {
+            b.textContent = "Copy";
+          }, 1500);
+        };
+      });
+      var S = [
+        [
+          "square-pen",
+          "Describe fields",
+          "You list names, types, required or optional, and limits like min, max and max length.",
+          "frontend/index.html",
+        ],
+        [
+          "shield-check",
+          "Validate",
+          "Pydantic checks names, limits and counts before anything runs.",
+          "backend/app/main.py",
+        ],
+        [
+          "layers",
+          "Baseline rows",
+          "Normal valid values are created for every field. A seed makes them repeatable.",
+          "generator.py (baseline)",
+        ],
+        [
+          "target",
+          "Change one field",
+          "For each field, edge cases are swapped in one at a time while others stay normal.",
+          "generator.py (cases_for)",
+        ],
+        [
+          "tag",
+          "Add labels",
+          "Each row is marked valid, invalid or sanitise. Optional AI cases can be added.",
+          "generator.py + llm.py",
+        ],
+        [
+          "package",
+          "Show and export",
+          "See a table in the browser, filter it, and download JSON, CSV or SQL.",
+          "frontend/index.html",
+        ],
+      ];
+      function showStep(i) {
+        $("pipe")
+          .querySelectorAll("button")
+          .forEach(function (b, j) {
+            b.classList.toggle("on", i == j);
+          });
+        $("sd").innerHTML =
+          "<h3>Step " +
+          (i + 1) +
+          ": " +
+          S[i][1] +
+          "</h3><p>" +
+          S[i][2] +
+          "</p><code>" +
+          S[i][3] +
+          "</code>";
+      }
+      S.forEach(function (s, i) {
+        var b = document.createElement("button");
+        b.innerHTML = '<i><span data-lucide="' + s[0] + '"></span></i>' + s[1];
+        b.onclick = function () {
+          showStep(i);
+        };
+        $("pipe").appendChild(b);
+      });
+      showStep(0);
+      var P = {
+        signup: [
+          { n: "username", t: "string", max: 20, r: 1 },
+          { n: "email", t: "email", r: 1 },
+          { n: "age", t: "integer", min: 18, max: 99, r: 1 },
+          { n: "phone", t: "phone", r: 0 },
+        ],
+        product: [
+          { n: "name", t: "string", max: 50, r: 1 },
+          { n: "price", t: "float", min: 0, max: 9999, r: 1 },
+          { n: "in_stock", t: "boolean", r: 0 },
+        ],
+      };
+      var B = {
+        string: "normaluser",
+        email: "user123@example.com",
+        integer: 30,
+        phone: "+919876543210",
+        float: 49.99,
+        boolean: true,
+      };
+      function ck(f, v) {
+        if (
+          v === null ||
+          v === undefined ||
+          (typeof v === "string" && v.trim() === "")
+        )
+          return f.r ? "Required" : null;
+        if (f.t === "string")
+          return typeof v !== "string" || (f.max && v.length > f.max)
+            ? "Too long (max " + f.max + ")"
+            : null;
+        if (f.t === "integer")
+          return !Number.isSafeInteger(v) || v < f.min || v > f.max
+            ? "Must be a whole number " + f.min + " to " + f.max
+            : null;
+        if (f.t === "float")
+          return typeof v !== "number" || !isFinite(v) || v < f.min || v > f.max
+            ? "Must be a number " + f.min + " to " + f.max
+            : null;
+        if (f.t === "email")
+          return /^[^@\s]+@[^@\s]+\.[^@\s.]+$/.test(v) ? null : "Invalid email";
+        if (f.t === "phone")
+          return /^\+\d{10,14}$/.test(v)
+            ? null
+            : "Phone needs + and country code";
+        if (f.t === "boolean")
+          return typeof v === "boolean" ? null : "Must be true or false";
+        return null;
+      }
+      var LT = String.fromCharCode(60);
+      function cases(f) {
+        var a = [
+            ["empty", "", f.r ? "invalid" : "valid"],
+            ["null", null, f.r ? "invalid" : "valid"],
+          ],
+          t = f.t;
+        if (t === "string")
+          a.push(
+            ["whitespace", "   ", f.r ? "invalid" : "valid"],
+            ["max length", new Array(f.max + 1).join("a"), "valid"],
+            ["max + 1", new Array(f.max + 2).join("a"), "invalid"],
+            ["unicode + emoji", "Ünï 名前 😀", "valid"],
+            ["SQL injection", "' OR 1=1 --", "sanitise"],
+            ["XSS", LT + "script>alert(1)" + LT + "/script>", "sanitise"],
+          );
+        if (t === "integer")
+          a.push(
+            ["min", f.min, "valid"],
+            ["min - 1", f.min - 1, "invalid"],
+            ["max", f.max, "valid"],
+            ["max + 1", f.max + 1, "invalid"],
+            ["zero", 0, "invalid"],
+            ["decimal", 18.5, "invalid"],
+            ["overflow", 1e20, "invalid"],
+          );
+        if (t === "float")
+          a.push(
+            ["min", f.min, "valid"],
+            ["min - 1", f.min - 1, "invalid"],
+            ["max + 1", f.max + 1, "invalid"],
+            ["text", "abc", "invalid"],
+            ["huge", 1e308, "invalid"],
+          );
+        if (t === "email")
+          a.push(
+            ["missing @", "userexample.com", "invalid"],
+            ["double @", "a@@b.com", "invalid"],
+            ["space", "us er@example.com", "invalid"],
+            ["plus tag", "user+tag@example.com", "valid"],
+          );
+        if (t === "phone")
+          a.push(
+            ["no country code", "9876543210", "invalid"],
+            ["letters", "abc-def", "invalid"],
+            ["spaces", "+91 98765 43210", "invalid"],
+          );
+        if (t === "boolean")
+          a.push(
+            ["maybe", "maybe", "invalid"],
+            ["yes", "yes", "invalid"],
+            ["number 1", 1, "invalid"],
+          );
+        return a;
+      }
+      var rows = [];
+      function esc(s) {
+        return String(s).replace(/[&<>"]/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+        });
+      }
+      function gen() {
+        var fs = P[$("ps").value];
+        rows = [];
+        var base = {};
+        fs.forEach(function (f) {
+          base[f.n] = B[f.t];
+        });
+        $("chips").innerHTML = fs
+          .map(function (f) {
+            return (
+              "<span>" + esc(f.n) + " · " + f.t + (f.r ? " *" : "") + "</span>"
+            );
+          })
+          .join("");
+        rows.push({ f: "(all)", c: "baseline", v: base, x: "valid", o: base });
+        fs.forEach(function (f) {
+          cases(f).forEach(function (c) {
+            var r = Object.assign({}, base);
+            r[f.n] = c[1];
+            rows.push({ f: f.n, c: c[0], v: c[1], x: c[2], o: r });
+          });
+        });
+        draw();
+      }
+      function draw() {
+        var q = $("flt").value,
+          h = "",
+          n = 0;
+        rows.forEach(function (r, i) {
+          if (q !== "all" && r.x !== q) return;
+          n++;
+          var val =
+            r.f === "(all)"
+              ? "all fields normal"
+              : r.v === null
+                ? "null"
+                : JSON.stringify(r.v);
+          if (val.length > 40) val = val.slice(0, 40) + "…";
+          h +=
+            "<tr><td>" +
+            esc(r.f) +
+            "</td><td>" +
+            esc(r.c) +
+            "</td><td><code>" +
+            esc(val) +
+            '</code></td><td><span class="tag ' +
+            r.x +
+            '">' +
+            r.x +
+            '</span></td><td><button class="btn row-try" data-i="' +
+            i +
+            '">Try</button></td></tr>';
+        });
+        $("tb").innerHTML = h;
+        $("cnt").textContent = n + " of " + rows.length + " rows";
+      }
+      $("tb").onclick = function (e) {
+        var b = e.target.closest("button");
+        if (!b) return;
+        var r = rows[b.dataset.i],
+          fs = P[$("ps").value],
+          er = [];
+        fs.forEach(function (f) {
+          var m = ck(f, r.o[f.n]);
+          if (m) er.push(f.n + ": " + m);
+        });
+        $("res").innerHTML =
+          (er.length
+            ? '<b style="color:var(--bad)">✗ Signup rejected</b><ul>' +
+              er
+                .map(function (x) {
+                  return "<li>" + esc(x) + "</li>";
+                })
+                .join("") +
+              "</ul>"
+            : '<b style="color:var(--ok)">✓ Signup accepted</b>') +
+          '<p style="margin:6px 0 0">Expected: <span class="tag ' +
+          r.x +
+          '">' +
+          r.x +
+          "</span> (sample check runs only in your browser)</p><pre><code>" +
+          esc(JSON.stringify(r.o, null, 1)) +
+          "</code></pre>";
+        $("res").scrollIntoView({ block: "nearest", behavior: "smooth" });
+      };
+      $("gen").onclick = gen;
+      $("flt").onchange = draw;
+      $("ps").onchange = gen;
+      gen();
+      try {
+        lucide.createIcons();
+      } catch (e) {}
+    </script>
+  </body>
+</html>
